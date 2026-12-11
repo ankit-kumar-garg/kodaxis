@@ -1,0 +1,20 @@
+{
+  "name": "cortex",
+  "version": "0.1.0",
+  "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer, security, debugger) with guardrails and .NET/React skills",
+  "author": {
+    "name": "Ankit Garg",
+    "url": "https://github.com/ankit-kumar-garg"
+  },
+  "keywords": [
+    "agents",
+    "orchestration",
+    "dotnet",
+    "react",
+    "tdd",
+    "code-review",
+    "guardrails"
+  ],
+  "repository": "https://github.com/ankit-kumar-garg/cortex",
+  "homepage": "https://github.com/ankit-kumar-garg/cortex"
+}

@@ -1,0 +1,18 @@
+{
+  "name": "cortex-marketplace",
+  "owner": {
+    "name": "Ankit Garg",
+    "url": "https://github.com/ankit-kumar-garg"
+  },
+  "metadata": {
+    "description": "Local marketplace for the Cortex coding-agent team"
+  },
+  "plugins": [
+    {
+      "name": "cortex",
+      "source": "./plugins/cortex",
+      "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer, security, debugger) with guardrails and .NET/React skills",
+      "version": "0.1.0"
+    }
+  ]
+}
