@@ -1,24 +1,24 @@
 {
-  "name": "synapse-marketplace",
+  "name": "kodaxis-marketplace",
   "owner": {
     "name": "Ankit Garg",
     "url": "https://github.com/ankit-kumar-garg"
   },
   "metadata": {
-    "description": "Local marketplace for the Synapse coding-agent team"
+    "description": "Local marketplace for the Kodaxis coding-agent team"
   },
   "plugins": [
     {
-      "name": "synapse",
-      "source": "./plugins/synapse",
+      "name": "kodaxis",
+      "source": "./plugins/kodaxis",
       "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer) with .NET/React skills",
-      "version": "1.0.0"
+      "version": "2.0.0"
     },
     {
-      "name": "synapse-guard",
-      "source": "./plugins/synapse-guard",
+      "name": "kodaxis-guard",
+      "source": "./plugins/kodaxis-guard",
       "description": "Optional safety hook: denies or asks before dangerous shell commands and secret-file access",
-      "version": "1.0.0"
+      "version": "2.0.0"
     }
   ]
 }

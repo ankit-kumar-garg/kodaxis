@@ -5,7 +5,7 @@
 // Versions follow semver (MAJOR.MINOR.PATCH):
 //   patch = fixes / wording tweaks      0.1.0 -> 0.1.1
 //   minor = new agent, command, skill   0.1.0 -> 0.2.0
-//   major = breaking change (renamed commands, new .synapse/ layout)  0.1.0 -> 1.0.0
+//   major = breaking change (renamed commands, new .kodaxis/ layout)  0.1.0 -> 1.0.0
 //
 // The version must match in plugin.json and marketplace.json; Claude Code uses it to
 // decide whether an installed plugin needs updating. This script does not commit or push:

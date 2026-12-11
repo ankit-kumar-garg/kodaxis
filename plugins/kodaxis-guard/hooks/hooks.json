@@ -1,5 +1,5 @@
 {
-  "description": "Synapse guardrails: block or confirm dangerous shell commands and secret-file access",
+  "description": "Kodaxis guardrails: block or confirm dangerous shell commands and secret-file access",
   "hooks": {
     "PreToolUse": [
       {

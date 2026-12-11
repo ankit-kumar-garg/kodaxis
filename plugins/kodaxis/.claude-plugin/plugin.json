@@ -1,6 +1,6 @@
 {
-  "name": "synapse",
-  "version": "1.0.0",
+  "name": "kodaxis",
+  "version": "2.0.0",
   "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer) with .NET/React skills",
   "author": {
     "name": "Ankit Garg",
@@ -15,8 +15,8 @@
     "code-review",
     "guardrails"
   ],
-  "repository": "https://github.com/ankit-kumar-garg/synapse",
-  "homepage": "https://github.com/ankit-kumar-garg/synapse",
+  "repository": "https://github.com/ankit-kumar-garg/kodaxis",
+  "homepage": "https://github.com/ankit-kumar-garg/kodaxis",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png"
 }

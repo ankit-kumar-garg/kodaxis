@@ -1,11 +1,11 @@
-# Synapse repo
+# Kodaxis repo
 
 This repo is a Claude Code marketplace (`.claude-plugin/marketplace.json`) with two plugins,
-published at https://github.com/ankit-kumar-garg/synapse:
-- `plugins/synapse` — agents, commands, skills. Submitted to Anthropic's plugin directory, so it
+published at https://github.com/ankit-kumar-garg/kodaxis:
+- `plugins/kodaxis` — agents, commands, skills. Submitted to Anthropic's plugin directory, so it
   must contain **no hooks, scripts or executables**, and agent/command front matter stays minimal
   (agents: name, description, tools; commands: description; skills: name, description).
-- `plugins/synapse-guard` — the guard hook. GitHub install only.
+- `plugins/kodaxis-guard` — the guard hook. GitHub install only.
 See `docs/HOW-IT-WORKS.md` for the design.
 
 ## Principles when editing
@@ -16,7 +16,7 @@ See `docs/HOW-IT-WORKS.md` for the design.
 
 ## Checks
 - Hook change → add a case to `scripts/test-guard.js`, run `node scripts/test-guard.js`.
-- Any change → `claude plugin validate plugins/synapse --profile directory` and a line under `## [Unreleased]` in `CHANGELOG.md`.
+- Any change → `claude plugin validate plugins/kodaxis --profile directory` and a line under `## [Unreleased]` in `CHANGELOG.md`.
 - Releasing → `node scripts/release.js <patch|minor|major>` (never edit versions by hand),
   then commit `release: vX.Y.Z`, tag `vX.Y.Z`, push with tags. Commit/push only when the owner asks.
 - Update `docs/HOW-IT-WORKS.md` and `README.md` when adding/removing agents, commands, skills or rules.

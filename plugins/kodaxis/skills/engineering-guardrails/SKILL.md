@@ -1,11 +1,11 @@
 ---
 name: engineering-guardrails
-description: Non-negotiable safety and quality rules for every Synapse agent - scope, secrets, destructive actions, tests, honesty. Use for any coding work done by the Synapse team.
+description: Non-negotiable safety and quality rules for every Kodaxis agent - scope, secrets, destructive actions, tests, honesty. Use for any coding work done by the Kodaxis team.
 ---
 
 # Engineering guardrails
 
-These rules apply to every agent. If the optional `synapse-guard` plugin is installed, some
+These rules apply to every agent. If the optional `kodaxis-guard` plugin is installed, some
 of them are also **enforced** by its hook; the rest rely on the agent following them.
 
 ## Scope

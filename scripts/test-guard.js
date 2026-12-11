@@ -1,6 +1,6 @@
 // Tests for the guard hook. Run: node scripts/test-guard.js
 // Each case: [tool, input, expected decision ('deny' | 'ask' | 'allow')]
-const { decide } = require('../plugins/synapse-guard/hooks/guard.js');
+const { decide } = require('../plugins/kodaxis-guard/hooks/guard.js');
 
 const cases = [
   // shell - deny

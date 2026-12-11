@@ -1,0 +1,17 @@
+{
+  "name": "kodaxis-guard",
+  "version": "2.0.0",
+  "description": "Optional safety hook for Kodaxis: denies or asks before dangerous shell commands and secret-file access",
+  "author": {
+    "name": "Ankit Garg",
+    "url": "https://github.com/ankit-kumar-garg"
+  },
+  "homepage": "https://github.com/ankit-kumar-garg/kodaxis",
+  "repository": "https://github.com/ankit-kumar-garg/kodaxis",
+  "license": "MIT",
+  "keywords": [
+    "guardrails",
+    "hooks",
+    "safety"
+  ]
+}

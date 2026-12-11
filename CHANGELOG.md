@@ -1,13 +1,20 @@
 # Changelog
 
-All notable changes to the Synapse plugins (`synapse` and `synapse-guard`, released together;
-called Cortex before 1.0.0). Versions follow [semver](https://semver.org):
+All notable changes to the Kodaxis plugins (`kodaxis` and `kodaxis-guard`, released together;
+called Cortex before 1.0.0 and Synapse in 1.0.0).
 patch = fixes, minor = new agents/commands/skills, major = breaking changes.
 
 Write changes under **Unreleased** as you make them; `node scripts/release.js <patch|minor|major>`
 turns that section into a numbered version.
 
 ## [Unreleased]
+
+## [2.0.0] - 2026-12-11
+### Changed (breaking)
+- Renamed `synapse` to `kodaxis` and `synapse-guard` to `kodaxis-guard` (the name "Synapse" is also taken
+  in Anthropic's plugin directory). Commands are now `/kodaxis:<name>`, the hand-off folder is `.kodaxis/`,
+  the switch-off variable is `KODAXIS_GUARD=off`, the marketplace is `kodaxis-marketplace` and the repo is
+  `ankit-kumar-garg/kodaxis`.
 
 ## [1.0.0] - 2026-12-11
 ### Changed (breaking)

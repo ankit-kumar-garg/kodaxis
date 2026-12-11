@@ -1,4 +1,4 @@
-# How Synapse works — every piece, why it exists, and how
+# How Kodaxis works — every piece, why it exists, and how
 
 This guide walks through everything in this repo from the outside in.
 Read it once top to bottom; after that each section works as a reference.
@@ -8,11 +8,11 @@ Read it once top to bottom; after that each section works as a reference.
 ## 1. The big picture
 
 ```
- You type:  /synapse:orchestrate add a password reset page
+ You type:  /kodaxis:orchestrate add a password reset page
                 │
                 ▼
  ┌───────────────────────────────┐     reads/writes      ┌──────────────────────────┐
- │ ORCHESTRATOR (slash command,  │ ───────────────────▶  │ your project/.synapse/  │
+ │ ORCHESTRATOR (slash command,  │ ───────────────────▶  │ your project/.kodaxis/  │
  │ runs in your main chat)       │                       │   project.md             │
  │  - asks you at 2 gates        │                       │   work/<slug>/00..05.md  │
  │  - calls one agent at a time  │                       └──────────────────────────┘
@@ -22,17 +22,17 @@ Read it once top to bottom; after that each section works as a reference.
   analyst → architect → developer → tester → reviewer ───────────────┘ writes its own
                           ▲            │         │
                           └── fix loop ┴─────────┘
- Optional synapse-guard plugin: every tool call passes through ──▶ guard.js (allow / ask / deny)
+ Optional kodaxis-guard plugin: every tool call passes through ──▶ guard.js (allow / ask / deny)
 ```
 
 There are only **four kinds of building blocks**, all of them native Claude Code features:
 
 | Building block | Where | What it is | Who triggers it |
 |---|---|---|---|
-| **Agent** (subagent) | `plugins/synapse/agents/*.md` | A specialist with its own system prompt, tool list and fresh context | The orchestrator / a command, via the Agent tool |
-| **Command** | `plugins/synapse/commands/*.md` | A saved prompt you run with `/synapse:<name>` | You |
-| **Skill** | `plugins/synapse/skills/*/SKILL.md` | Reusable knowledge (rules, conventions) loaded on demand | Preloaded into agents, or picked up by Claude when relevant |
-| **Hook** | `plugins/synapse-guard/hooks/` (separate plugin) | A script Claude Code runs automatically on events | Claude Code itself, before every tool call |
+| **Agent** (subagent) | `plugins/kodaxis/agents/*.md` | A specialist with its own system prompt, tool list and fresh context | The orchestrator / a command, via the Agent tool |
+| **Command** | `plugins/kodaxis/commands/*.md` | A saved prompt you run with `/kodaxis:<name>` | You |
+| **Skill** | `plugins/kodaxis/skills/*/SKILL.md` | Reusable knowledge (rules, conventions) loaded on demand | Preloaded into agents, or picked up by Claude when relevant |
+| **Hook** | `plugins/kodaxis-guard/hooks/` (separate plugin) | A script Claude Code runs automatically on events | Claude Code itself, before every tool call |
 
 Everything is packaged as a **plugin** so it works in every project, not just this folder.
 
@@ -41,13 +41,13 @@ Everything is packaged as a **plugin** so it works in every project, not just th
 ## 2. The plugin packaging
 
 ```
-DevAgent/  (GitHub: ankit-kumar-garg/synapse)
+DevAgent/  (GitHub: ankit-kumar-garg/kodaxis)
 ├── .claude-plugin/marketplace.json      ← "this repo is a marketplace with 2 plugins"
 └── plugins/
-    ├── synapse/                         ← the agent team (submitted to Anthropic's directory)
+    ├── kodaxis/                         ← the agent team (submitted to Anthropic's directory)
     │   ├── .claude-plugin/plugin.json   ← name + version (+ icon.png)
     │   └── agents/   commands/   skills/
-    └── synapse-guard/                   ← the safety hook (GitHub install only)
+    └── kodaxis-guard/                   ← the safety hook (GitHub install only)
         ├── .claude-plugin/plugin.json
         └── hooks/   hooks.json + guard.js
 ```
@@ -62,20 +62,20 @@ project's `.claude/` folder and your user `~/.claude/` folder. A plugin is the c
 ship them to *every* project, keep them versioned in one place, and switch them on/off.
 
 **Why a marketplace?** Claude Code installs plugins *from* a marketplace. A marketplace is
-just a JSON file listing plugins; ours points at `./plugins/synapse` and `./plugins/synapse-guard`.
+just a JSON file listing plugins; ours points at `./plugins/kodaxis` and `./plugins/kodaxis-guard`.
 
-**Why the `synapse:` prefix?** Plugin items are namespaced by plugin name, so our
+**Why the `kodaxis:` prefix?** Plugin items are namespaced by plugin name, so our
 `architect` never clashes with another plugin's `architect` (you also have `ecc:architect`).
 
 **Where Claude Code gets it from:** the marketplace is the GitHub repo
-`ankit-kumar-garg/synapse` (`claude plugin marketplace add ankit-kumar-garg/synapse`).
+`ankit-kumar-garg/kodaxis` (`claude plugin marketplace add ankit-kumar-garg/kodaxis`).
 Installing *copies* the plugin into Claude Code's cache, so local edits do nothing until you
 release them: bump the version (`node scripts/release.js patch|minor|major`), commit, tag, push,
-then `claude plugin marketplace update synapse-marketplace` and
-`claude plugin update synapse@synapse-marketplace` (and `synapse-guard@synapse-marketplace`),
+then `claude plugin marketplace update kodaxis-marketplace` and
+`claude plugin update kodaxis@kodaxis-marketplace` (and `kodaxis-guard@kodaxis-marketplace`),
 and restart Claude Code. Both plugins share one version number and are released together.
 While developing, skip all that and load straight from disk:
-`claude --plugin-dir D:\DevAgent\plugins\synapse`.
+`claude --plugin-dir D:\DevAgent\plugins\kodaxis`.
 
 **Why versions matter:** Claude Code compares the `version` in `plugin.json` to decide whether
 an update is available. Same version = no update, even if files changed. `release.js` keeps
@@ -90,12 +90,12 @@ An agent file = **front matter** (configuration) + **body** (its system prompt).
 
 ```markdown
 ---
-name: tester                      ← becomes synapse:tester
+name: tester                      ← becomes kodaxis:tester
 description: ...                  ← tells Claude WHEN to use this agent
 tools: Read, Grep, Glob, Write, Edit, Bash, PowerShell, Skill   ← the ONLY tools it gets
 ---
 You are the Tester ...            ← the system prompt
-Before you start, load these skills with the Skill tool: `synapse:synapse-workflow`, ...
+Before you start, load these skills with the Skill tool: `kodaxis:kodaxis-workflow`, ...
 ```
 
 Every agent has the **Skill** tool and its first instruction is to load the skills it needs.
@@ -129,11 +129,11 @@ naturally, because it's your own chat that stops and asks you.
 
 ---
 
-## 4. Hand-off files (`.synapse/` in your project)
+## 4. Hand-off files (`.kodaxis/` in your project)
 
 ```
-.synapse/project.md              stack + build/test commands (from /synapse:init)
-.synapse/work/<slug>/00-brief.md          your request, word for word
+.kodaxis/project.md              stack + build/test commands (from /kodaxis:init)
+.kodaxis/work/<slug>/00-brief.md          your request, word for word
                       01-requirements.md   analyst
                       02-design.md         architect   (task checklist ticked by developer)
                       03-implementation.md developer
@@ -144,10 +144,10 @@ naturally, because it's your own chat that stops and asks you.
 **Why files instead of passing text between agents?**
 - Agents don't share memory; a file is the simplest shared memory there is.
 - You can read and edit every step (e.g. fix a requirement by hand before design).
-- You can stop any time and resume later — even in a new session (`/synapse:status`).
+- You can stop any time and resume later — even in a new session (`/kodaxis:status`).
 - It leaves an audit trail of *why* the code looks the way it does.
 
-Each file starts with `stage:` and `status:` front matter. `/synapse:status` reads those.
+Each file starts with `stage:` and `status:` front matter. `/kodaxis:status` reads those.
 
 **Why `project.md`?** Every agent needs to know "how do I build/test this project?".
 Detecting that once and writing it down beats five agents guessing five times.
@@ -160,15 +160,15 @@ A command is a markdown prompt. `$ARGUMENTS` is replaced by whatever you type af
 
 | Command | What it does |
 |---|---|
-| `/synapse:init` | Detects stack, writes `.synapse/project.md` |
-| `/synapse:orchestrate <feature>` | Full pipeline with 2 approval gates and a fix loop |
-| `/synapse:analyze <feature>` | Analyst only |
-| `/synapse:design <slug>` | Architect only |
-| `/synapse:implement <slug>` | Developer only |
-| `/synapse:test <slug or path>` | Tester only |
-| `/synapse:review [slug]` | Reviewer only (no slug = current `git diff`) |
-| `/synapse:fix <bug>` | Failing test first → fix → full tests → review |
-| `/synapse:status` | Table of work items and the next command for each |
+| `/kodaxis:init` | Detects stack, writes `.kodaxis/project.md` |
+| `/kodaxis:orchestrate <feature>` | Full pipeline with 2 approval gates and a fix loop |
+| `/kodaxis:analyze <feature>` | Analyst only |
+| `/kodaxis:design <slug>` | Architect only |
+| `/kodaxis:implement <slug>` | Developer only |
+| `/kodaxis:test <slug or path>` | Tester only |
+| `/kodaxis:review [slug]` | Reviewer only (no slug = current `git diff`) |
+| `/kodaxis:fix <bug>` | Failing test first → fix → full tests → review |
+| `/kodaxis:status` | Table of work items and the next command for each |
 
 **Why both a full pipeline and single-step commands?** Big features benefit from the whole
 flow; small tasks don't. Single steps also let you take over at any point.
@@ -190,7 +190,7 @@ is only loaded when needed — so skills cost almost nothing until they're used.
 
 | Skill | Contains | Used by |
 |---|---|---|
-| synapse-workflow | folder layout, stage order, slug rules, project profile | all agents + commands |
+| kodaxis-workflow | folder layout, stage order, slug rules, project profile | all agents + commands |
 | engineering-guardrails | scope, secrets, destructive actions, tests, honesty | all agents |
 | dotnet | C#/ASP.NET Core/EF Core conventions + xUnit testing | architect, developer, tester, reviewer |
 | react | React/TS conventions + Vitest/RTL/Playwright testing | architect, developer, tester, reviewer |
@@ -206,13 +206,13 @@ Add a skill folder and add it to the "Before you start, load these skills" line 
 | Layer | Mechanism | Strength |
 |---|---|---|
 | 1. Tool lists | `tools:` in each agent | **Hard** — the analyst literally has no Edit/Bash tool |
-| 2. Hook | `guard.js` (synapse-guard plugin) before every tool call | **Hard** — runs outside the model, can't be talked around |
+| 2. Hook | `guard.js` (kodaxis-guard plugin) before every tool call | **Hard** — runs outside the model, can't be talked around |
 | 3. Rules | `engineering-guardrails` skill + "Rules" in each agent | **Soft** — the model follows them, but it's instructions |
 
 Why three? Instructions alone can be misread or forgotten in a long task. Hard limits alone
 can't express things like "don't weaken tests". Together they cover each other.
 
-Honest limits: "analyst may only write inside `.synapse/`" and "tester edits test files only"
+Honest limits: "analyst may only write inside `.kodaxis/`" and "tester edits test files only"
 are layer-3 rules — the agent *has* a Write tool, the hook doesn't know which agent is calling.
 The approval gates and the reviewer are there to catch it if that ever goes wrong.
 
@@ -225,7 +225,7 @@ call, run `node guard.js`. Claude Code sends the call as JSON on stdin, e.g.
 `guard.js` checks it against three plain lists and prints nothing (allow) or:
 ```json
 { "hookSpecificOutput": { "hookEventName": "PreToolUse",
-  "permissionDecision": "deny", "permissionDecisionReason": "[Synapse guard] Force-push rewrites shared history." } }
+  "permissionDecision": "deny", "permissionDecisionReason": "[Kodaxis guard] Force-push rewrites shared history." } }
 ```
 
 | Decision | Examples |
@@ -236,7 +236,7 @@ call, run `node guard.js`. Claude Code sends the call as JSON on stdin, e.g.
 
 To add a rule: add one line to the right list in `guard.js`, add a case to
 `scripts/test-guard.js`, run `node scripts/test-guard.js`.
-To disable for a session: set env var `SYNAPSE_GUARD=off` before starting Claude Code.
+To disable for a session: set env var `KODAXIS_GUARD=off` before starting Claude Code.
 
 **Note:** the hook applies to your whole Claude Code session (all projects, all agents) once the
 plugin is enabled — that's intended: the same safety net for you and for the agents.
@@ -247,11 +247,11 @@ plugin is enabled — that's intended: the same safety net for you and for the a
 
 | You want… | Do this |
 |---|---|
-| A new agent (e.g. `devops`) | Copy an agent file, change name/description/tools/body; add a command that calls `synapse:devops` |
+| A new agent (e.g. `devops`) | Copy an agent file, change name/description/tools/body; add a command that calls `kodaxis:devops` |
 | A new stack (Angular, Python…) | Add `skills/<stack>/SKILL.md`; add it to agents' `skills:` lines |
 | A cheaper/faster agent | Set `model: sonnet` or `haiku` in its front matter |
 | Different gates | Edit the GATE lines in `commands/orchestrate.md` |
-| A new guard rule | One line in `plugins/synapse-guard/hooks/guard.js` + one test case |
+| A new guard rule | One line in `plugins/kodaxis-guard/hooks/guard.js` + one test case |
 
 After any change: note it in `CHANGELOG.md`, run `node scripts/release.js <patch|minor|major>`,
 commit + tag + push, then update the plugin (section 2).
