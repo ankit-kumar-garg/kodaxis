@@ -21,7 +21,7 @@ Always prefer the conventions already in the repo. These are the defaults when t
 ## Data (EF Core)
 - `AsNoTracking()` for read-only queries; project with `Select` to DTOs.
 - Never build SQL with string concatenation. `FromSqlInterpolated` if raw SQL is needed.
-- Schema changes = a migration (`dotnet ef migrations add <Name>`). Applying it to a
+- Schema changes are made as a new EF Core migration. Applying it to a
   database is the human's call.
 
 ## Security
@@ -35,4 +35,4 @@ Always prefer the conventions already in the repo. These are the defaults when t
 - Unit tests: mock only external boundaries (prefer NSubstitute or Moq if already present).
 - API tests: `WebApplicationFactory<Program>` + `HttpClient`; replace the DB with SQLite
   in-memory or Testcontainers if the repo already uses them.
-- Commands: `dotnet build`, `dotnet test`, `dotnet test --filter "FullyQualifiedName~Name"`.
+- Build and run tests with the commands in the project profile; to run a single test, use the test runner's name filter.

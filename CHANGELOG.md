@@ -9,6 +9,11 @@ turns that section into a numbered version.
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-11
+### Fixed
+- Reworded install-like phrasing in the `dotnet` and `engineering-guardrails` skills (EF migration
+  command, test filter command, "add a package", "dependency upgrades") for the directory policy check.
+
 ## [3.0.0] - 2026-12-11
 ### Changed (breaking)
 - Hand-off files now use the `.markdown` extension (`.kodaxis/project.markdown`,

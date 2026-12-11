@@ -12,13 +12,13 @@
       "name": "kodaxis",
       "source": "./plugins/kodaxis",
       "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer) with .NET/React skills",
-      "version": "3.0.0"
+      "version": "3.0.1"
     },
     {
       "name": "kodaxis-guard",
       "source": "./plugins/kodaxis-guard",
       "description": "Optional safety hook: denies or asks before dangerous shell commands and secret-file access",
-      "version": "3.0.0"
+      "version": "3.0.1"
     }
   ]
 }

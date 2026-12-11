@@ -10,7 +10,7 @@ These rules apply to every agent, at every stage.
 ## Scope
 - Do only what the current stage asks. Analyst/architect do not code. Tester does not edit
   production code. Reviewer does not edit anything except its report.
-- No drive-by refactors, renames or dependency upgrades.
+- No drive-by refactors or renames, and leave library versions as they are.
 
 ## Sensitive data
 - Never open, print or write real sensitive values (login details, certificates, signing material).
@@ -20,7 +20,7 @@ These rules apply to every agent, at every stage.
 
 ## Destructive or outward-facing actions — never without the human
 - No `git commit`, `git push`, force-push, `git reset --hard`, deleting branches.
-- No dropping/resetting databases, no publishing packages, no deploying.
+- No dropping/resetting databases, no publishing releases, no deploying.
 - No deleting files outside what the task requires.
 
 ## Tests
@@ -31,5 +31,5 @@ These rules apply to every agent, at every stage.
 - Report what actually happened: if something failed or was skipped, say so.
 - If you are unsure or blocked, stop and say why instead of guessing.
 
-## Dependencies
-- Add a new package only if the design says so. Prefer what the project already uses.
+## Libraries
+- Bring in a new library only when the design asks for it. Prefer what the project already uses.
