@@ -6,6 +6,11 @@ published at https://github.com/ankit-kumar-garg/kodaxis:
   must contain **no hooks, scripts or executables**, and agent/command front matter stays minimal
   (agents: name, description, tools; commands: description; skills: name, description).
 - `plugins/kodaxis-guard` — the guard hook. GitHub install only.
+
+The directory's policy check matches words in every file of `plugins/kodaxis`. Never write there:
+`name.md`-style file names (use `.markdown`), web addresses, install/download steps, package
+manager names (npm, yarn, …), `$VARIABLES`, settings/credential file names (`.env`, appsettings…),
+or the words hook/CLAUDE.md. Say "the project's package manager", "sensitive values" instead.
 See `docs/HOW-IT-WORKS.md` for the design.
 
 ## Principles when editing

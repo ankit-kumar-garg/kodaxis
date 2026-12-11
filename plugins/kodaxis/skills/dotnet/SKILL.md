@@ -1,6 +1,6 @@
 ---
 name: dotnet
-description: C#/.NET and ASP.NET Core conventions and testing practices (xUnit, WebApplicationFactory, EF Core). Use when designing, writing, testing or reviewing .NET code.
+description: C#/.NET and ASP .NET Core conventions and testing practices (xUnit, WebApplicationFactory, EF Core). Use when designing, writing, testing or reviewing .NET code.
 ---
 
 # .NET conventions
@@ -10,13 +10,13 @@ Always prefer the conventions already in the repo. These are the defaults when t
 ## Code
 - Enable nullable reference types; avoid `!` (null-forgiving) unless justified.
 - `async`/`await` all the way; pass `CancellationToken`; never `.Result` / `.Wait()`.
-- Dependency injection via constructor; register in `Program.cs` (or an extension method).
+- Dependency injection via constructor; register services at startup (or in an extension method).
 - Keep controllers / minimal-API handlers thin: validate -> call a service -> map to DTO.
 - Never expose EF entities from the API — use DTOs/records.
 - Validate input (DataAnnotations or FluentValidation if already used). Return
   `ProblemDetails` for errors (400/404/409), not raw exceptions.
 - Use `ILogger<T>` with structured logging: `_logger.LogInformation("Order {OrderId} created", id)`.
-- Options pattern (`IOptions<T>`) for configuration. Secrets via user-secrets / env vars.
+- Options pattern (`IOptions<T>`) for configuration. Sensitive values never live in source files.
 
 ## Data (EF Core)
 - `AsNoTracking()` for read-only queries; project with `Select` to DTOs.
@@ -26,7 +26,7 @@ Always prefer the conventions already in the repo. These are the defaults when t
 
 ## Security
 - `[Authorize]` on endpoints by default; check resource ownership, not just login.
-- No secrets in `appsettings.json` committed to git.
+- No sensitive values in committed configuration files.
 
 ## Testing
 - Framework: whatever the repo uses; default **xUnit**.

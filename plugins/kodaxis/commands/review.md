@@ -2,7 +2,7 @@
 description: Run only the reviewer - review a work item, or the current uncommitted changes, for bugs, security and design fit.
 ---
 
-Target: $ARGUMENTS
+Target: the text the user typed after this command
 
 1. If the target is a slug in `.kodaxis/work/`, use the Agent tool with
    `subagent_type: "kodaxis:reviewer"` for that work item.

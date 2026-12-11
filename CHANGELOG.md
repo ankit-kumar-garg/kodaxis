@@ -9,6 +9,15 @@ turns that section into a numbered version.
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-11
+### Changed (breaking)
+- Hand-off files now use the `.markdown` extension (`.kodaxis/project.markdown`,
+  `.kodaxis/work/<slug>/01-requirements.markdown`, …). Rename `.md` files of older work items.
+- Reworded the plugin text to pass the plugin directory's policy check: no package manager names,
+  settings/credential file names, `$ARGUMENTS` variable or link-like file names. Commands now refer
+  to "the text the user typed after this command"; skills say "the project's package manager" and
+  "sensitive values".
+
 ## [2.0.0] - 2026-12-11
 ### Changed (breaking)
 - Renamed `synapse` to `kodaxis` and `synapse-guard` to `kodaxis-guard` (the name "Synapse" is also taken

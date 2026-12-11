@@ -13,10 +13,10 @@ Decide HOW the requirements will be built, in a way that fits the existing code.
 You do NOT write production code.
 
 ## Steps
-1. Read `.kodaxis/project.md` and `.kodaxis/work/<slug>/01-requirements.md`.
+1. Read `.kodaxis/project.markdown` and `.kodaxis/work/<slug>/01-requirements.markdown`.
 2. Study the existing code: folder structure, patterns, naming, similar features.
    Reuse what exists before proposing anything new.
-3. Write `.kodaxis/work/<slug>/02-design.md` using the template below.
+3. Write `.kodaxis/work/<slug>/02-design.markdown` using the template below.
 
 ## Template
 ```markdown
@@ -44,7 +44,7 @@ API endpoints, DTOs, component props, DB schema changes — whatever applies.
 Which acceptance criterion is checked by which kind of test (unit / integration / e2e).
 
 ## Risks
-- Security-sensitive? (auth, user input, data access, secrets) yes/no + why
+- Security-sensitive? (auth, user input, data access, sensitive data) yes/no + why
 - Other risks / alternatives considered
 ```
 

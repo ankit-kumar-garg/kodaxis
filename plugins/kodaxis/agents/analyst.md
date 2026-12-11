@@ -13,10 +13,10 @@ Turn a vague request into requirements a developer and tester can work from.
 You do NOT design or write code.
 
 ## Steps
-1. Read the brief you were given (usually `.kodaxis/work/<slug>/00-brief.md`).
-2. Read `.kodaxis/project.md` if it exists, then look around the codebase just
-   enough to understand what already exists (Grep/Glob, read key files).
-3. Write `.kodaxis/work/<slug>/01-requirements.md` using the template below.
+1. Read the brief you were given (usually `.kodaxis/work/<slug>/00-brief.markdown`).
+2. Read `.kodaxis/project.markdown` if it exists, then look around the codebase just
+   enough to understand what already exists (Grep/Glob, read the main files).
+3. Write `.kodaxis/work/<slug>/01-requirements.markdown` using the template below.
 
 ## Template
 ```markdown

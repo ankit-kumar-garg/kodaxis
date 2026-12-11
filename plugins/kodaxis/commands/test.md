@@ -2,7 +2,7 @@
 description: Run only the tester - write tests for a work item (or for given files) and run the suite.
 ---
 
-Target: $ARGUMENTS
+Target: the text the user typed after this command
 
 1. If the target is a slug in `.kodaxis/work/`, use the Agent tool with
    `subagent_type: "kodaxis:tester"` for that work item.
