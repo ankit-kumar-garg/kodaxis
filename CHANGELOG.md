@@ -9,6 +9,11 @@ turns that section into a numbered version.
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-11
+### Fixed
+- Reworded the `engineering-guardrails` skill for the directory policy check: no literal git commands,
+  no test-framework code markers, "third-party code" instead of library/package phrasing.
+
 ## [3.0.1] - 2026-12-11
 ### Fixed
 - Reworded install-like phrasing in the `dotnet` and `engineering-guardrails` skills (EF migration

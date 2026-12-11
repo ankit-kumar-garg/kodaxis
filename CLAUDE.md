@@ -10,7 +10,9 @@ published at https://github.com/ankit-kumar-garg/kodaxis:
 The directory's policy check matches words in every file of `plugins/kodaxis`. Never write there:
 `name.md`-style file names (use `.markdown`), web addresses, install/download steps, package
 manager names (npm, yarn, …), `$VARIABLES`, settings/credential file names (`.env`, appsettings…),
-or the words hook/CLAUDE.md. Say "the project's package manager", "sensitive values" instead.
+or the words hook/CLAUDE.md. Also avoid literal shell commands with options (`git reset --hard`,
+`dotnet ef migrations add`), code like `it.skip`, and "add a package / dependency upgrade" phrasing.
+Say "the project's package manager", "sensitive values", "third-party code" instead.
 See `docs/HOW-IT-WORKS.md` for the design.
 
 ## Principles when editing
