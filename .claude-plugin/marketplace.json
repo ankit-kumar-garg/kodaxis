@@ -1,18 +1,24 @@
 {
-  "name": "cortex-marketplace",
+  "name": "synapse-marketplace",
   "owner": {
     "name": "Ankit Garg",
     "url": "https://github.com/ankit-kumar-garg"
   },
   "metadata": {
-    "description": "Local marketplace for the Cortex coding-agent team"
+    "description": "Local marketplace for the Synapse coding-agent team"
   },
   "plugins": [
     {
-      "name": "cortex",
-      "source": "./plugins/cortex",
-      "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer, security, debugger) with guardrails and .NET/React skills",
-      "version": "0.1.1"
+      "name": "synapse",
+      "source": "./plugins/synapse",
+      "description": "Team of coding agents (orchestrator, analyst, architect, developer, tester, reviewer) with .NET/React skills",
+      "version": "1.0.0"
+    },
+    {
+      "name": "synapse-guard",
+      "source": "./plugins/synapse-guard",
+      "description": "Optional safety hook: denies or asks before dangerous shell commands and secret-file access",
+      "version": "1.0.0"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "name": "synapse-guard",
+  "version": "1.0.0",
+  "description": "Optional safety hook for Synapse: denies or asks before dangerous shell commands and secret-file access",
+  "author": {
+    "name": "Ankit Garg",
+    "url": "https://github.com/ankit-kumar-garg"
+  },
+  "homepage": "https://github.com/ankit-kumar-garg/synapse",
+  "repository": "https://github.com/ankit-kumar-garg/synapse",
+  "license": "MIT",
+  "keywords": [
+    "guardrails",
+    "hooks",
+    "safety"
+  ]
+}

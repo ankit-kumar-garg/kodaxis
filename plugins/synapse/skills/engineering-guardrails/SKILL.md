@@ -1,12 +1,12 @@
 ---
 name: engineering-guardrails
-description: Non-negotiable safety and quality rules for every Cortex agent - scope, secrets, destructive actions, tests, honesty. Use for any coding work done by the Cortex team.
+description: Non-negotiable safety and quality rules for every Synapse agent - scope, secrets, destructive actions, tests, honesty. Use for any coding work done by the Synapse team.
 ---
 
 # Engineering guardrails
 
-These rules apply to every agent. Some are also **enforced** by the plugin's hook
-(`hooks/guard.js`); the rest rely on the agent following them.
+These rules apply to every agent. If the optional `synapse-guard` plugin is installed, some
+of them are also **enforced** by its hook; the rest rely on the agent following them.
 
 ## Scope
 - Do only what the current stage asks. Analyst/architect do not code. Tester does not edit

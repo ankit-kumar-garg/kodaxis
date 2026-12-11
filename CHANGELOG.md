@@ -1,12 +1,24 @@
 # Changelog
 
-All notable changes to the Cortex plugin. Versions follow [semver](https://semver.org):
+All notable changes to the Synapse plugins (`synapse` and `synapse-guard`, released together;
+called Cortex before 1.0.0). Versions follow [semver](https://semver.org):
 patch = fixes, minor = new agents/commands/skills, major = breaking changes.
 
 Write changes under **Unreleased** as you make them; `node scripts/release.js <patch|minor|major>`
 turns that section into a numbered version.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-11
+### Changed (breaking)
+- Renamed the plugin from `cortex` to `synapse` (the name "Cortex" is taken in Anthropic's plugin directory).
+  Commands are now `/synapse:<name>`, the hand-off folder is `.synapse/`, the switch-off variable is
+  `SYNAPSE_GUARD=off`, the marketplace is `synapse-marketplace` and the repo is `ankit-kumar-garg/synapse`.
+- Moved the guard hook into its own optional plugin, `synapse-guard`, because the directory does not accept
+  hooks or scripts from non-Verified publishers. `synapse` itself now contains only agents, commands and skills.
+- Agents no longer use the `model` and `skills` front-matter keys; they get the Skill tool and load their
+  skills as their first step. Commands no longer use `argument-hint`.
+- New icon (two connected neurons). `release.js` now bumps every plugin in the marketplace together.
 
 ## [0.1.1] - 2026-12-11
 ### Added

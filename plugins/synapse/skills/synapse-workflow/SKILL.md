@@ -1,9 +1,9 @@
 ---
-name: cortex-workflow
-description: How the Cortex team works together - the .cortex/ folder, the project profile, the hand-off files between agents, and the stage order. Use whenever running or continuing a Cortex work item.
+name: synapse-workflow
+description: How the Synapse team works together - the .synapse/ folder, the project profile, the hand-off files between agents, and the stage order. Use whenever running or continuing a Synapse work item.
 ---
 
-# Cortex workflow
+# Synapse workflow
 
 The agents never talk to each other directly. They communicate through **files**
 in the project being worked on. This makes every step visible and reviewable,
@@ -11,7 +11,7 @@ and lets you stop and resume at any point.
 
 ## Folder layout (inside the target project)
 ```
-.cortex/
+.synapse/
   project.md                 <- project profile (stack, build/test commands)
   work/
     <slug>/                  <- one folder per feature / bug, e.g. add-login-page
@@ -23,7 +23,7 @@ and lets you stop and resume at any point.
       05-review.md           <- reviewer
 ```
 Each file starts with front matter: `stage:` and `status:`.
-`/cortex:status` reads these to show where every work item is.
+`/synapse:status` reads these to show where every work item is.
 
 ## Stage order
 ```
@@ -36,8 +36,8 @@ brief -> requirements -> [HUMAN GATE] -> design -> [HUMAN GATE]
 ## Slug
 Lower-case, words joined by `-`, max ~5 words. Example: "Add password reset email" -> `add-password-reset-email`.
 
-## Project profile: `.cortex/project.md`
-Created by `/cortex:init` (or by the orchestrator if missing). Detect, don't guess:
+## Project profile: `.synapse/project.md`
+Created by `/synapse:init` (or by the orchestrator if missing). Detect, don't guess:
 - .NET: look for `*.sln`, `*.csproj`, `global.json`, `Directory.Build.props`.
 - React: look for `package.json` with `react`; detect package manager from the lock file
   (`package-lock.json` -> npm, `pnpm-lock.yaml` -> pnpm, `yarn.lock` -> yarn); Vite vs Next.js.

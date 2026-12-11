@@ -1,4 +1,4 @@
-// Cortex guard hook
+// Synapse guard hook
 // -------------------
 // Claude Code runs this script BEFORE every Bash / PowerShell / Write / Edit / Read tool call
 // (wired up in hooks.json). It receives the tool call as JSON on stdin and decides:
@@ -7,7 +7,7 @@
 //   ask   -> the human is asked to confirm the call
 //   deny  -> the call is blocked; Claude sees the reason and must find another way
 //
-// Switch it off for one session by setting the environment variable CORTEX_GUARD=off.
+// Switch it off for one session by setting the environment variable SYNAPSE_GUARD=off.
 // Add or change rules by editing the three lists below. Test with: node scripts/test-guard.js
 
 // 1) Shell commands (Bash and PowerShell). Each rule: [decision, pattern, reason]
@@ -83,7 +83,7 @@ function decide(toolName, input) {
 
 // Entry point: read the JSON from stdin, print a decision if there is one.
 function main() {
-  if ((process.env.CORTEX_GUARD || '').toLowerCase() === 'off') return;
+  if ((process.env.SYNAPSE_GUARD || '').toLowerCase() === 'off') return;
   let raw = '';
   process.stdin.on('data', chunk => (raw += chunk));
   process.stdin.on('end', () => {
@@ -95,7 +95,7 @@ function main() {
       hookSpecificOutput: {
         hookEventName: 'PreToolUse',
         permissionDecision: result.decision,
-        permissionDecisionReason: `[Cortex guard] ${result.reason}`,
+        permissionDecisionReason: `[Synapse guard] ${result.reason}`,
       },
     }));
   });

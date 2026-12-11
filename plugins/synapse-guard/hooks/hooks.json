@@ -1,5 +1,5 @@
 {
-  "description": "Cortex guardrails: block or confirm dangerous shell commands and secret-file access",
+  "description": "Synapse guardrails: block or confirm dangerous shell commands and secret-file access",
   "hooks": {
     "PreToolUse": [
       {
