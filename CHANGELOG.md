@@ -8,6 +8,12 @@ turns that section into a numbered version.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+### Added
+- MIT license.
+- Plugin icon (`.claude-plugin/icon.png`).
+- Release script and changelog; install from GitHub documented.
+
 ## [0.1.0] - 2026-12-11
 ### Added
 - Agents: analyst, architect, developer, tester, reviewer.
