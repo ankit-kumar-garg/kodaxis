@@ -58,11 +58,19 @@ just a JSON file listing plugins; ours points at the local folder `./plugins/cor
 **Why the `cortex:` prefix?** Plugin items are namespaced by plugin name, so our
 `architect` never clashes with another plugin's `architect` (you also have `ecc:architect`).
 
-**Important:** installing *copies* the plugin into Claude Code's cache. After editing files
-here, run `claude plugin marketplace update cortex-marketplace` and
-`claude plugin update cortex@cortex-marketplace`, then restart Claude Code.
-While developing you can skip that and load straight from disk:
+**Where Claude Code gets it from:** the marketplace is the GitHub repo
+`ankit-kumar-garg/cortex` (`claude plugin marketplace add ankit-kumar-garg/cortex`).
+Installing *copies* the plugin into Claude Code's cache, so local edits do nothing until you
+release them: bump the version (`node scripts/release.js patch|minor|major`), commit, tag, push,
+then `claude plugin marketplace update cortex-marketplace` and
+`claude plugin update cortex@cortex-marketplace`, and restart Claude Code.
+While developing, skip all that and load straight from disk:
 `claude --plugin-dir D:\DevAgent\plugins\cortex`.
+
+**Why versions matter:** Claude Code compares the `version` in `plugin.json` to decide whether
+an update is available. Same version = no update, even if files changed. `release.js` keeps
+`plugin.json`, `marketplace.json` and `CHANGELOG.md` in step, and each release gets a git tag
+(`v0.1.0`) and a GitHub Release.
 
 ---
 
@@ -231,4 +239,5 @@ plugin is enabled — that's intended: the same safety net for you and for the a
 | Different gates | Edit the GATE lines in `commands/orchestrate.md` |
 | A new guard rule | One line in `hooks/guard.js` + one test case |
 
-After any change: bump `version` in `plugin.json`, then update the plugin (section 2).
+After any change: note it in `CHANGELOG.md`, run `node scripts/release.js <patch|minor|major>`,
+commit + tag + push, then update the plugin (section 2).
